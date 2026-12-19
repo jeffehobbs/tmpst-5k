@@ -102,7 +102,10 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
-const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+// Touch controls appear on any touch-capable or coarse-pointer device
+// (phones, tablets, touch-screen laptops) — not just phones.
+const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 ||
+  (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
 function bindHold(el, on, off) {
   if (!el) return;
