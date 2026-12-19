@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>TMPST 5K</title>
+<meta name="description" content="TMPST 5K — a psychedelic web-based PWA tribute to Tempest 2000: neon wireframe tube-shooter action.">
+<meta name="theme-color" content="#070011">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TMPST 5K">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden" aria-hidden="true">
+    <div id="hud-top">
+      <div class="hud-block">
+        <div class="hud-label">SCORE</div>
+        <div id="hud-score" class="hud-value">0</div>
+      </div>
+      <div class="hud-block center">
+        <div class="hud-label">WEB</div>
+        <div id="hud-wave" class="hud-value">1</div>
+      </div>
+      <div class="hud-block right">
+        <div class="hud-label">HI-SCORE</div>
+        <div id="hud-hiscore" class="hud-value">0</div>
+      </div>
+    </div>
+    <div id="hud-bottom">
+      <div id="hud-lives" class="hud-block"></div>
+      <div id="hud-power" class="hud-block center"></div>
+      <div class="hud-block right">
+        <div class="hud-label">SUPERZAPPER</div>
+        <div id="zap-meter"><div id="zap-fill"></div></div>
+      </div>
+    </div>
+    <div id="hud-mult" class="hidden">×2</div>
+  </div>
+
+  <!-- Wave banner -->
+  <div id="banner" class="hidden"><span id="banner-text"></span></div>
+
+  <!-- Title / attract screen -->
+  <div id="title-screen">
+    <div id="title-art">
+      <h1 id="title-main">TMPST</h1>
+      <h2 id="title-sub">5 K</h2>
+      <div id="title-tag">NEON WEB PROTOCOL</div>
+    </div>
+    <div id="title-prompt" class="blink">PRESS FIRE / TAP TO DIVE IN</div>
+    <div id="title-controls">
+      <span>&lt; &gt; / A D — ROTATE</span><span>SPACE / TAP — FIRE</span><span>S / ZAP — SUPERZAPPER</span><span>P — PAUSE</span>
+    </div>
+    <div id="title-hi">HI-SCORE <span id="title-hiscore">0</span></div>
+    <div id="marquee"><div id="marquee-inner"></div></div>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="gameover-screen" class="hidden">
+    <h1 id="gameover-title">GAME OVER</h1>
+    <div id="gameover-score"></div>
+    <div id="gameover-newhi" class="hidden blink">* NEW HIGH SCORE *</div>
+    <div id="gameover-prompt" class="blink">PRESS FIRE TO RE-ENTER THE WEB</div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-screen" class="hidden"><h1>PAUSED</h1><div class="blink">PRESS P TO RESUME</div></div>
+
+  <!-- Touch controls -->
+  <div id="touch-controls" class="hidden">
+    <div id="tc-left" class="tc-btn">&lt;</div>
+    <div id="tc-right" class="tc-btn">&gt;</div>
+    <div id="tc-fire" class="tc-btn">FIRE</div>
+    <div id="tc-zap" class="tc-btn">ZAP</div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="fatal" class="hidden"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

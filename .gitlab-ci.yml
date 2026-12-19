@@ -1,0 +1,12 @@
+# TMPST 5K — GitLab Pages deploy.
+# Static site: copy the app shell into public/ and publish as Pages artifacts.
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r index.html manifest.webmanifest sw.js css js vendor fonts icons public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

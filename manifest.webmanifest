@@ -1,0 +1,17 @@
+{
+  "name": "TMPST 5K",
+  "short_name": "TMPST 5K",
+  "description": "TMPST 5K — a psychedelic web-based PWA tribute to Tempest 2000: rotate the claw around a neon wireframe web and survive the rave.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070011",
+  "theme_color": "#070011",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
