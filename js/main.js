@@ -107,6 +107,24 @@ window.addEventListener('keyup', (e) => {
 const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 ||
   (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
+// --- kill mobile page zoom: pinch, double-tap, iOS gesture events ---
+// (iOS Safari ignores user-scalable=no, so the gesture* events are the real fix)
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) {
+  document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+}
+let lastTapEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTapEnd < 350) e.preventDefault(); // double-tap zoom
+  lastTapEnd = now;
+}, { passive: false });
+document.addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1) e.preventDefault(); // pinch
+}, { passive: false });
+window.addEventListener('wheel', (e) => {
+  if (e.ctrlKey) e.preventDefault(); // trackpad pinch-zoom
+}, { passive: false });
+
 function bindHold(el, on, off) {
   if (!el) return;
   const down = (e) => { e.preventDefault(); e.stopPropagation(); audio.start(); el.classList.add('pressed'); on(); };

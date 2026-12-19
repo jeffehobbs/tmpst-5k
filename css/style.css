@@ -34,6 +34,9 @@ html, body {
 
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
+/* No browser pan/zoom gestures anywhere in the play surface */
+#app, #gl, .tc-btn, #title-screen, #gameover-screen, #pause-screen { touch-action: none; }
+
 .hidden { display: none !important; }
 
 /* ---------- HUD ---------- */
