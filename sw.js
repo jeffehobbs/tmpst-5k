@@ -38,25 +38,20 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Navigation requests: serve the cached shell first (offline), fall back to network.
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      caches.match('./index.html').then((hit) => hit || fetch(req).catch(() => caches.match('./index.html')))
-    );
-    return;
-  }
-
-  // Static assets: cache-first, then network + cache the response.
+  // Network-first with cache refresh + offline fallback.
+  // (Cache-first would pin stale assets forever: the SW script bytes are
+  // identical between deploys, so the browser never re-installs it.)
   event.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(VERSION).then((cache) => cache.put(req, clone));
-        }
-        return res;
-      }).catch(() => hit);
-    })
+    fetch(req).then((res) => {
+      if (res && res.status === 200) {
+        const clone = res.clone();
+        caches.open(VERSION).then((cache) => cache.put(req, clone));
+      }
+      return res;
+    }).catch(() =>
+      caches.match(req).then((hit) =>
+        hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)
+      )
+    )
   );
 });
