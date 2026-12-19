@@ -3,8 +3,8 @@
 A web-based **PWA** tribute to *Tempest 2000* (Llamasoft, 1994) — a neon wireframe
 tube shooter, almost unworkably psychedelic on purpose.
 
-**Play it:** https://tmpst-5k-ca40e7.gitlab.io/
-(the vanity URL https://jhobbs1.gitlab.io/tmpst-5k/ redirects to the same place)
+**Play it:** https://jeffehobbs.github.io/tmpst-5k/
+(mirror: https://tmpst-5k-ca40e7.gitlab.io/)
 
 ## The game
 
